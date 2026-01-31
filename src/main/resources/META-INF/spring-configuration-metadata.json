@@ -1,0 +1,169 @@
+{
+  "groups": [
+    {
+      "name": "bank.security",
+      "type": "com.kcbbank.platform.security.properties.SecurityProperties",
+      "description": "Configuration properties for Bank Security Starter."
+    },
+    {
+      "name": "bank.security.jwt",
+      "type": "com.kcbbank.platform.security.properties.SecurityProperties$Jwt",
+      "sourceType": "com.kcbbank.platform.security.properties.SecurityProperties",
+      "description": "JWT authentication configuration."
+    },
+    {
+      "name": "bank.security.api-key",
+      "type": "com.kcbbank.platform.security.properties.SecurityProperties$ApiKey",
+      "sourceType": "com.kcbbank.platform.security.properties.SecurityProperties",
+      "description": "API Key authentication configuration."
+    },
+    {
+      "name": "bank.security.session",
+      "type": "com.kcbbank.platform.security.properties.SecurityProperties$Session",
+      "sourceType": "com.kcbbank.platform.security.properties.SecurityProperties",
+      "description": "Session management configuration."
+    },
+    {
+      "name": "bank.security.csrf",
+      "type": "com.kcbbank.platform.security.properties.SecurityProperties$Csrf",
+      "sourceType": "com.kcbbank.platform.security.properties.SecurityProperties",
+      "description": "CSRF protection configuration."
+    },
+    {
+      "name": "bank.security.cors",
+      "type": "com.kcbbank.platform.security.properties.SecurityProperties$Cors",
+      "sourceType": "com.kcbbank.platform.security.properties.SecurityProperties",
+      "description": "CORS configuration."
+    }
+  ],
+  "properties": [
+    {
+      "name": "bank.security.enabled",
+      "type": "java.lang.Boolean",
+      "description": "Enable or disable the security starter globally.",
+      "defaultValue": true
+    },
+    {
+      "name": "bank.security.jwt.enabled",
+      "type": "java.lang.Boolean",
+      "description": "Enable JWT authentication filter.",
+      "defaultValue": true
+    },
+    {
+      "name": "bank.security.jwt.secret",
+      "type": "java.lang.String",
+      "description": "Base64-encoded secret key for JWT signing. Must be at least 256 bits (32 bytes) when decoded."
+    },
+    {
+      "name": "bank.security.jwt.expiration-ms",
+      "type": "java.lang.Long",
+      "description": "JWT token expiration time in milliseconds.",
+      "defaultValue": 3600000
+    },
+    {
+      "name": "bank.security.jwt.header-name",
+      "type": "java.lang.String",
+      "description": "Authorization header name for JWT.",
+      "defaultValue": "Authorization"
+    },
+    {
+      "name": "bank.security.jwt.token-prefix",
+      "type": "java.lang.String",
+      "description": "Token prefix in the Authorization header.",
+      "defaultValue": "Bearer "
+    },
+    {
+      "name": "bank.security.jwt.validate-expiration",
+      "type": "java.lang.Boolean",
+      "description": "Whether to validate token expiration.",
+      "defaultValue": true
+    },
+    {
+      "name": "bank.security.jwt.default-role",
+      "type": "java.lang.String",
+      "description": "Default role to assign to JWT-authenticated users.",
+      "defaultValue": "ROLE_API_CLIENT"
+    },
+    {
+      "name": "bank.security.api-key.enabled",
+      "type": "java.lang.Boolean",
+      "description": "Enable API Key authentication filter.",
+      "defaultValue": true
+    },
+    {
+      "name": "bank.security.api-key.header-name",
+      "type": "java.lang.String",
+      "description": "HTTP header name to look for API key.",
+      "defaultValue": "X-API-KEY"
+    },
+    {
+      "name": "bank.security.api-key.keys",
+      "type": "java.util.Map<java.lang.String,java.lang.String>",
+      "description": "Map of client identifier to API key. Key: client name, Value: API key."
+    },
+    {
+      "name": "bank.security.api-key.default-role",
+      "type": "java.lang.String",
+      "description": "Default role to assign to API key authenticated users.",
+      "defaultValue": "ROLE_API_CLIENT"
+    },
+    {
+      "name": "bank.security.public-endpoints",
+      "type": "java.util.List<java.lang.String>",
+      "description": "List of endpoint patterns that should be publicly accessible without authentication."
+    },
+    {
+      "name": "bank.security.protected-endpoints",
+      "type": "java.util.List<java.lang.String>",
+      "description": "List of endpoint patterns that require API_CLIENT role."
+    },
+    {
+      "name": "bank.security.session.creation-policy",
+      "type": "java.lang.String",
+      "description": "Session creation policy: ALWAYS, NEVER, IF_REQUIRED, STATELESS.",
+      "defaultValue": "STATELESS"
+    },
+    {
+      "name": "bank.security.csrf.enabled",
+      "type": "java.lang.Boolean",
+      "description": "Enable CSRF protection.",
+      "defaultValue": false
+    },
+    {
+      "name": "bank.security.cors.enabled",
+      "type": "java.lang.Boolean",
+      "description": "Enable CORS configuration.",
+      "defaultValue": false
+    },
+    {
+      "name": "bank.security.cors.allowed-origins",
+      "type": "java.util.List<java.lang.String>",
+      "description": "Allowed origins for CORS."
+    },
+    {
+      "name": "bank.security.cors.allowed-methods",
+      "type": "java.util.List<java.lang.String>",
+      "description": "Allowed methods for CORS.",
+      "defaultValue": ["GET", "POST", "PUT", "DELETE", "OPTIONS"]
+    },
+    {
+      "name": "bank.security.cors.allowed-headers",
+      "type": "java.util.List<java.lang.String>",
+      "description": "Allowed headers for CORS.",
+      "defaultValue": ["*"]
+    },
+    {
+      "name": "bank.security.cors.allow-credentials",
+      "type": "java.lang.Boolean",
+      "description": "Allow credentials for CORS.",
+      "defaultValue": true
+    },
+    {
+      "name": "bank.security.cors.max-age",
+      "type": "java.lang.Long",
+      "description": "Max age for CORS preflight requests in seconds.",
+      "defaultValue": 3600
+    }
+  ],
+  "hints": []
+}

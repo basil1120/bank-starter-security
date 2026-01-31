@@ -1,0 +1,165 @@
+# Example Application Configuration
+
+# Development Environment
+---
+spring:
+  application:
+    name: my-secure-api
+
+bank:
+  security:
+    enabled: true
+
+    # JWT Configuration
+    jwt:
+      enabled: true
+      # Generate with: openssl rand -base64 32
+      secret: ${JWT_SECRET:K7gNU3sdo+OL0wNhqoVWhr3g6s1xYv72ol/pe/Unols=}
+      expiration-ms: 3600000 # 1 hour
+      header-name: Authorization
+      token-prefix: "Bearer "
+      validate-expiration: true
+      default-role: ROLE_API_CLIENT
+
+    # API Key Configuration
+    api-key:
+      enabled: true
+      header-name: X-API-KEY
+      keys:
+        mobile-app: ${API_KEY_MOBILE:MOBILE-APP-KEY-001}
+        web-app: ${API_KEY_WEB:WEB-APP-KEY-002}
+        partner-system: ${API_KEY_PARTNER:PARTNER-KEY-003}
+      default-role: ROLE_API_CLIENT
+
+    # Public Endpoints (no authentication required)
+    public-endpoints:
+      - /actuator/health/**
+      - /actuator/info
+      - /api/token
+      - /api/token/**
+      - /api/public/**
+      - /swagger-ui/**
+      - /v3/api-docs/**
+
+    # Protected Endpoints (require API_CLIENT role)
+    protected-endpoints:
+      - /api/customers/**
+      - /api/accounts/**
+      - /api/transactions/**
+
+    # Session Management
+    session:
+      creation-policy: STATELESS # REST API - no sessions
+
+    # CSRF Protection
+    csrf:
+      enabled: false # Disabled for stateless REST APIs
+
+    # CORS Configuration
+    cors:
+      enabled: false # Enable if you have a frontend
+      # enabled: true
+      # allowed-origins:
+      #   - http://localhost:3000
+      #   - http://localhost:4200
+      # allowed-methods:
+      #   - GET
+      #   - POST
+      #   - PUT
+      #   - DELETE
+      #   - OPTIONS
+      # allowed-headers:
+      #   - "*"
+      # allow-credentials: true
+      # max-age: 3600
+
+# Actuator Configuration
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when-authorized
+
+# Logging
+logging:
+  level:
+    root: INFO
+    com.kcbbank.platform.security: DEBUG
+    org.springframework.security: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+
+# Server Configuration
+server:
+  port: 8080
+  error:
+    include-message: always
+    include-binding-errors: always
+
+---
+# Production Profile
+spring:
+  config:
+    activate:
+      on-profile: production
+
+bank:
+  security:
+    jwt:
+      secret: ${JWT_SECRET} # MUST be from environment variable
+      expiration-ms: 900000 # 15 minutes (shorter for production)
+    api-key:
+      keys:
+        client1: ${API_KEY_CLIENT1}
+        client2: ${API_KEY_CLIENT2}
+    public-endpoints:
+      - /actuator/health
+      - /actuator/health/liveness
+      - /actuator/health/readiness
+      - /api/token
+
+logging:
+  level:
+    root: WARN
+    com.kcbbank.platform.security: INFO
+    org.springframework.security: WARN
+
+server:
+  port: ${PORT:8080}
+  error:
+    include-message: never
+    include-binding-errors: never
+    include-stacktrace: never
+  ssl:
+    enabled: true
+    key-store: ${SSL_KEYSTORE_PATH}
+    key-store-password: ${SSL_KEYSTORE_PASSWORD}
+    key-store-type: PKCS12
+
+---
+# Test Profile
+spring:
+  config:
+    activate:
+      on-profile: test
+
+bank:
+  security:
+    enabled: true
+    jwt:
+      secret: test-secret-K7gNU3sdo+OL0wNhqoVWhr3g6s1xYv72ol/pe/Unols=
+      expiration-ms: 3600000
+    api-key:
+      keys:
+        test-client: TEST-KEY-001
+    public-endpoints:
+      - /actuator/**
+      - /api/** # All endpoints public in test
+
+logging:
+  level:
+    root: INFO
+    com.kcbbank.platform.security: DEBUG
