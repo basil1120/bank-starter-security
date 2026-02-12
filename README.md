@@ -664,8 +664,8 @@ curl http://localhost:8080/actuator/health
 
 For issues, questions, or contributions:
 
-- Create an issue in the repository
-- Contact the platform team: platform-team@kcbbank.com
+Internal Platform Team - KCB Group - Business Services Solutions Department
+📧 [bssolutions@kcbgroup.com](mailto:bssolutions@kcbgroup.com)
 
 ## License
 

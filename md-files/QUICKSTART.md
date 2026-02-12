@@ -258,7 +258,8 @@ bank:
 
 - 📖 Full documentation: [README.md](README.md)
 - 🐛 Found a bug? Create an issue
-- 💬 Questions? Contact platform-team@kcbbank.com
+Internal Platform Team - KCB Group - Business Services Solutions Department
+📧 [bssolutions@kcbgroup.com](mailto:bssolutions@kcbgroup.com)
 
 ---
 

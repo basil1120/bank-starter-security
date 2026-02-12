@@ -432,7 +432,8 @@ The starter is **ready for immediate production use** in:
 
 - **Documentation**: README.md, QUICKSTART.md
 - **Issues**: Create an issue in the repository
-- **Questions**: Contact platform-team@kcbbank.com
+Internal Platform Team - KCB Group - Business Services Solutions Department
+📧 [bssolutions@kcbgroup.com](mailto:bssolutions@kcbgroup.com)
 
 ---
 

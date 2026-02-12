@@ -282,8 +282,10 @@ None at this time.
 ## Support & Contact
 
 - **Issues**: Create an issue in the repository
-- **Questions**: Contact platform-team@kcbbank.com
 - **Documentation**: See README.md and QUICKSTART.md
+
+Internal Platform Team - KCB Group - Business Services Solutions Department
+📧 [bssolutions@kcbgroup.com](mailto:bssolutions@kcbgroup.com)
 
 ---
 
